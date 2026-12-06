@@ -1,13 +1,15 @@
 require('dotenv').config();
+const helmet = require('helmet');
 const express = require('express');
+const PORT = process.env.PORT || 3000;
 const connectDB = require('./config/db');
 const cookieParser = require('cookie-parser');
-const helmet = require('helmet');
-const errorHandler = require('./middleware/errorHandler');
-const authRoute = require('./routes/authRoute');
+const authRoutes = require('./routes/authRoute');
+const eventRoutes = require('./routes/eventRoute');
 const {apiLimiter} = require('./middleware/rateLimiter');
+const errorHandler = require('./middleware/errorHandler');
+
 const app = express();
-const PORT = process.env.PORT || 3000;
 
 const serverStart = () => {
     connectDB();
@@ -24,7 +26,8 @@ app.use(helmet());
 // TODO: If the frontend is cross-origin, configure CORS for its exact origin with credentials enabled.
 app.use(apiLimiter);
 
-app.use('/api/auth', authRoute);
+app.use('/api/auth', authRoutes);
+app.use('/api/event', eventRoutes);
 
 app.use('/', (req, res) => {
     res.status(200).json({
