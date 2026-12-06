@@ -30,3 +30,8 @@ exports.createEventService = asyncHandler(async({eventName, description, categor
         return event;
 });
 
+
+exports.retrieveService = asyncHandler(async({page, limit, search}) => {
+    
+})
+

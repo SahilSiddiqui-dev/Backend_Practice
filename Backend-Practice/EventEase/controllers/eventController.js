@@ -12,4 +12,18 @@ exports.createEvent = asyncHandler(async(req, res) => {
         success : true,
         data : event
     })
+});
+ 
+
+exports.getAllUpcommingEvents = asyncHandler(async(req, res) => {
+    const {page, limit, search} = req.query;
+    
+    const eventData = await Event.retrieveService({page, limit, search});
+
+    res.status(201).json({
+        success : true,
+        data : eventData.events,
+        metadata : eventData.metadata
+    })
 })
+
