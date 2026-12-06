@@ -60,6 +60,12 @@ exports.refresh = asyncHandler(async(req, res) => {
 })
 
 exports.loggedOut = asyncHandler(async(req, res) => {
+    const {token} = res.cookies;
+
+    if(!token) {
+        throw new AppError('No refresh token provided', 403);
+    }
+    
     clearCookie(res);
     
     res.status(200).json({
