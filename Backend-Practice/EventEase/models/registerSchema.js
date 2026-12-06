@@ -6,8 +6,8 @@ const registerSchema = new mongoose.Schema({
         required  : [true, 'UserName is required'],
         trim : true,
         lowercase : true,
-        minlength : [2, 'Username should be of 2 characters'],
-        maxlength : [50, 'Username should be of 50 characters']
+        min : [2, 'Username should be of 2 characters'],
+        max : [50, 'Username should be of 50 characters']
     },
 
     email : {
@@ -22,8 +22,8 @@ const registerSchema = new mongoose.Schema({
         type : String,
         required : true,
         select : false,
-        minlength : [8, 'password should be of minimum 8 characters'],
-        maxlength : [72, 'pasword should be less then then 72 characters']
+        min : [8, 'password should be of minimum 8 characters'],
+        max : [72, 'pasword should be less then then 72 characters']
     },
 
     role : {
