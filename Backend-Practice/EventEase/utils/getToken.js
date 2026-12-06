@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 
+// TODO: Ensure both signing secrets are strong, distinct environment values and are never committed.
 const getAccessToken = (user) => {
     return jwt.sign(
         {

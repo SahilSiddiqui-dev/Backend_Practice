@@ -5,7 +5,8 @@ const schemaValidator = (schema) => (req, res, next) => {
 
     if(!result.success){
         const message = result.error.issues.map(err => err.message).join(', ');
-        throw new AppError(message, 401);
+        // TODO: Return 400 or 422 here; 401 is for missing or invalid authentication.
+        throw new AppError(message, 400);
     }
 
     req.body = result.data;

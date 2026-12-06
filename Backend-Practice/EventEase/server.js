@@ -1,13 +1,13 @@
 require('dotenv').config();
 const express = require('express');
 const connectDB = require('./config/db');
+const cookieParser = require('cookie-parser');
+const helmet = require('helmet');
 const errorHandler = require('./middleware/errorHandler');
-const { register } = require('./controllers/authController');
 const authRoute = require('./routes/authRoute');
+const {apiLimiter} = require('./middleware/rateLimiter');
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-app.use(express.json());
 
 const serverStart = () => {
     connectDB();
@@ -17,6 +17,12 @@ const serverStart = () => {
 }
 
 serverStart();
+
+app.use(express.json());
+app.use(cookieParser());
+app.use(helmet());
+// TODO: If the frontend is cross-origin, configure CORS for its exact origin with credentials enabled.
+app.use(apiLimiter);
 
 app.use('/api/auth', authRoute);
 

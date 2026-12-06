@@ -1,7 +1,8 @@
+const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
-const {registerServices, loginServices} = require('../service/authServices');
+const clearCookie = require('../utils/clearCookie');
 const setRefreshCookie = require('../utils/setRefreshCookie');
-const req = require('express/lib/request');
+const {registerServices, loginServices, refreshService} = require('../service/authServices');
 
 exports.register = asyncHandler(async(req, res) => { 
     const {username, email, password} = req.body;
@@ -42,18 +43,27 @@ exports.getMe = asyncHandler(async(req, res) => {
 })
 
 exports.refresh = asyncHandler(async(req, res) => {
-    const token = req.cookie;
+    const token = req.cookies.refreshToken;
 
     if(!token) {
-        throw new AppError('Refresh token is missing', 401);
+        throw new AppError('No refresh token provided', 403);
     }
     
-    const {accessToken, refreshToken} = refreshService({token});
+    const {accessToken, refreshToken} = await refreshService({token});
 
     setRefreshCookie(res, refreshToken);
 
     res.status(201).json({
         success: true,
         accessToken : accessToken
+    })
+})
+
+exports.loggedOut = asyncHandler(async(req, res) => {
+    clearCookie(res);
+    
+    res.status(200).json({
+        success: true,
+        message: 'Logged out successfully'
     })
 })

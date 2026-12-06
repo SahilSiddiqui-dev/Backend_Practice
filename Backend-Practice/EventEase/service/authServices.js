@@ -3,7 +3,7 @@ const User = require('../models/registerSchema');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const {getAccessToken, getRefreshToken} = require('../utils/getToken')
-const AppError = require('../utils/appError');
+const AppError = require('../utils/AppError');
 const setRefreshCookie = require("../utils/setRefreshCookie");
 
 exports.registerServices = async({username, email, password}) => {
@@ -47,6 +47,7 @@ exports.loginServices = async({email, password}) => {
 }
 
 exports.refreshService = async({token}) => {
+    // TODO (production): Track refresh tokens so rotation can revoke old tokens and logout can invalidate them.
     let payload;
 
     try {
@@ -58,7 +59,7 @@ exports.refreshService = async({token}) => {
 
     const userId = payload.id;
 
-    const user = await User.findById(id);
+    const user = await User.findById(userId);
 
     if(!user) {
         throw new AppError('User does not exists', 403);
