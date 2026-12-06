@@ -1,9 +1,8 @@
 const AppError = require('../utils/AppError');
 const Event = require('../models/eventSchema');
-const asyncHandler = require('../utils/asyncHandler');
 const mongoose = require('mongoose');
 
-exports.createEventService = asyncHandler(async({eventName, description, category, eventDate, venue, totalSeats, registrationFee, createdBy}) => {
+exports.createEventService = async({eventName, description, category, eventDate, venue, totalSeats, registrationFee, createdBy}) => {
 
         const eventExists = await Event.findOne({
                                         $and : [
@@ -29,10 +28,10 @@ exports.createEventService = asyncHandler(async({eventName, description, categor
         })
 
         return event;
-});
+};
 
 
-exports.retrieveService = asyncHandler(async({page, limit, search, category}) => {
+exports.retrieveService = async({page, limit, search, category}) => {
     if((page !== undefined && typeof page !== 'string') ||
        (limit !== undefined && typeof limit !== 'string')) {
         throw new AppError('Page and limit must be single values', 400);
@@ -98,9 +97,9 @@ exports.retrieveService = asyncHandler(async({page, limit, search, category}) =>
             totalPages: Math.ceil(totalEvents / limitNumber)
         }
     };
-});
+};
 
-exports.eventByIdService = asyncHandler(async({id}) => {
+exports.eventByIdService = async({id}) => {
 
     if(!mongoose.isValidObjectId(id)) {
         throw new AppError('Provide a valid id', 400);
@@ -114,10 +113,10 @@ exports.eventByIdService = asyncHandler(async({id}) => {
 
     await event.populate('createdBy', 'username email');
     return event;
-})
+};
 
 
-exports.eventUpdateService = asyncHandler(async({id, updates}) => {
+exports.eventUpdateService = async({id, updates}) => {
 
     if(!mongoose.isValidObjectId(id)) {
         throw new AppError('Provide a valid id', 400);
@@ -181,9 +180,9 @@ exports.eventUpdateService = asyncHandler(async({id, updates}) => {
     await event.populate('createdBy', 'username email');
 
     return event;
-})
+};
 
-exports.eventDeleteService = asyncHandler(async({id}) => {
+exports.eventDeleteService = async({id}) => {
     if(!mongoose.isValidObjectId(id)) {
         throw new AppError('Provide a valid id', 400);
     }
@@ -195,5 +194,5 @@ exports.eventDeleteService = asyncHandler(async({id}) => {
     }
 
     return event;
-});
+};
 
