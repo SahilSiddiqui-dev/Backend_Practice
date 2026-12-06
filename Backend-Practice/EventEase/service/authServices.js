@@ -1,10 +1,8 @@
-const asyncHandler = require("../utils/asyncHandler");
 const User = require('../models/registerSchema');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const {getAccessToken, getRefreshToken} = require('../utils/getToken')
 const AppError = require('../utils/AppError');
-const setRefreshCookie = require("../utils/setRefreshCookie");
 
 exports.registerServices = async({username, email, password}) => {
     const userExists = await User.findOne({email : email});
