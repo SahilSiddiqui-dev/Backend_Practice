@@ -2,9 +2,9 @@
 const AppError = require('../utils/AppError');
 
 const authorize = (...roles) => (req, res, next) => {
-    const {userRole} = req.user.role;
+    const {role} = req.user;
 
-    if(!userRole || !roles.includes(userRole)) {
+    if(!role || !roles.includes(role)) {
         throw new AppError('You are not authorize to perform this action');
     }
 

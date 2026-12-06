@@ -1,4 +1,6 @@
 const AppError = require('../utils/AppError');
+const Event = require('../models/eventSchema');
+const asyncHandler = require('../utils/asyncHandler');
 
 exports.createEventService = asyncHandler(async({eventName, description, category, eventDate, venue, totalSeats, availableSeats, registrationFee, createdBy}) => {
 
@@ -13,7 +15,7 @@ exports.createEventService = asyncHandler(async({eventName, description, categor
             throw new AppError('Event already exists', 409);
         }
 
-        const event = await event.create({
+        const event = await Event.create({
             eventName,
             description,
             category,
