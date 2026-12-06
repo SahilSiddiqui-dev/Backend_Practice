@@ -1,5 +1,5 @@
 const rateLimiter = require('express-rate-limit');
-const AppError = require('../utils/appError');
+const AppError = require('../utils/AppError');
 
 const loginLimiter = rateLimiter({
     windowMs : 60*1000, // 1 minute
