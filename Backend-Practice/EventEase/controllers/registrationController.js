@@ -1,6 +1,8 @@
 const {
     eventRegistrationService,
-    getUserRegistrationsService
+    getUserRegistrationsService,
+    getEventRegistrationsService,
+    cancelRegistrationService
 } = require('../service/registrationService');
 const asyncHandler = require('../utils/asyncHandler'); 
 
@@ -22,5 +24,27 @@ exports.getMyRegistrations = asyncHandler(async(req, res) => {
     res.status(200).json({
         success: true,
         data: registrations
+    });
+});
+
+exports.getRegistrationsForEvent = asyncHandler(async(req, res) => {
+    const registrations = await getEventRegistrationsService({eventId: req.params.eventId});
+
+    res.status(200).json({
+        success: true,
+        data: registrations
+    });
+});
+
+exports.cancelRegistration = asyncHandler(async(req, res) => {
+    
+    const registration = await cancelRegistrationService({
+        registrationId: req.params.registrationId,
+        userId: req.user._id
+    });
+
+    res.status(200).json({
+        success: true,
+        data: registration
     });
 });
