@@ -8,6 +8,7 @@ const authRoutes = require('./routes/authRoute');
 const eventRoutes = require('./routes/eventRoute');
 const {apiLimiter} = require('./middleware/rateLimiter');
 const errorHandler = require('./middleware/errorHandler');
+const registrationRoute = require('./routes/registrationRoute');
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use(apiLimiter);
 
 app.use('/api/auth', authRoutes);
 app.use('/api/event', eventRoutes);
+app.use('/api', registrationRoute);
 
 app.use('/', (req, res) => {
     res.status(200).json({
