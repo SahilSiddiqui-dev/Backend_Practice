@@ -10,7 +10,7 @@ const {register, login, getMe, refresh, loggedOut} = require('../controllers/aut
 router.get('/refresh', refresh);
 router.get('/logout', loggedOut);
 router.get('/getme', protect, getMe);
-router.post('/register', schemaValidate(registerSchemaValidate), register);
+router.post('/sign-up', schemaValidate(registerSchemaValidate), register);
 router.post('/login', loginLimiter, schemaValidate(loginSchemaValidate), login);
 
 
