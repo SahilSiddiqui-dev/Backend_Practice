@@ -36,7 +36,13 @@ const registrationSchema = new mongoose.Schema({
     }
 });
 
-// Prevent the same user from registering for one event more than once.
-registrationSchema.index({ userId: 1, eventId: 1 }, { unique: true });
+registrationSchema.index(
+    {userId: 1, eventId: 1},
+    {
+        unique: true,
+        partialFilterExpression: {registrationStatus: 'Confirmed'},
+        name: 'confirmed_registration_per_user_event'
+    }
+);
 
 module.exports = mongoose.model('Registration', registrationSchema);
