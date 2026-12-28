@@ -1,6 +1,7 @@
 const asyncHandler = require('../utils/asyncHandler');
 const userServices = require('../services/userServices');
 const setRefreshCookie = require('../utils/setCookies');
+const clearCookie = require('../utils/clearCookie');
 
 exports.registerUser = asyncHandler(async(req, res) => {
     const {name, email, password, branch, hostelBlock} = req.body;
@@ -62,4 +63,22 @@ exports.refresh = asyncHandler(async(req, res) => {
         accessToken : accessToken
     })
 
+})
+
+exports.logout = asyncHandler(async(req, res) => {
+    const refreshToken = req.cookie;
+
+    if(!refreshToken) {
+        res.status(200).json({
+            success : true,
+            message : 'You already logged out'
+        })
+    }
+
+    clearCookie(res);
+
+    res.stauts(200).json({
+        success : true,
+        message : "You have logged out"
+    })
 })
